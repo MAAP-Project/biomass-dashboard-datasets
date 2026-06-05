@@ -5,7 +5,6 @@ on:
       - main
       - staging
       - production
-
 jobs:
   run-metadata-generator:
     runs-on: ubuntu-latest
@@ -17,17 +16,17 @@ jobs:
         id: extract_branch
 
       - name: Configure AWS credentials from MAAP AWS Account
-        uses: aws-actions/configure-aws-credentials@v1
+        uses: aws-actions/configure-aws-credentials@e7f100cf4c008499ea8adda475de1042d6975c7b # v6.2.0
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Check out repository code
-        uses: actions/checkout@v2
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - name: Setup python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version: '3.9'
 
@@ -35,12 +34,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-
       - name: Execute the metadata generator script
         env:
           STAGE: ${{ steps.extract_branch.outputs.branch }}
         run: python -m dataset_metadata_generator.src.main
-
       - name: Execute the products generator script
         env:
           STAGE: ${{ steps.extract_branch.outputs.branch }}
